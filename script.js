@@ -1,43 +1,49 @@
-// to enable smooth scrolling for anchor links
-
+// Smooth scrolling for anchor links
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
 
 anchor.addEventListener("click", function(e){
 
+const target = document.querySelector(this.getAttribute("href"));
+
+if(target){
 e.preventDefault();
-
-document.querySelector(this.getAttribute("href")).scrollIntoView({
-behavior:"smooth"
-});
+target.scrollIntoView({behavior:"smooth"});
+}
 
 });
 
 });
+
 
 // Initialize EmailJS
 (function(){
-emailjs.init("PUBLIC_KEY");
+emailjs.init("public-key"); // Replace with your EmailJS public key
 })();
 
+
+// Contact form submission
 document.getElementById("contact-form")
 .addEventListener("submit", function(e){
 
 e.preventDefault();
 
+const btn = this.querySelector("button");
+btn.innerText = "Sending...";
+
 emailjs.sendForm(
-"SERVICE_ID",
-"TEMPLATE_ID",
+"service_ID", // Replace with your EmailJS service ID
+"template_ID", // Replace with your EmailJS template ID
 this
 ).then(function(){
 
+btn.innerText = "Submit";
 alert("Message sent successfully!");
 
 }, function(error){
 
+btn.innerText = "Submit";
 alert("Failed to send message");
 
 });
 
 });
-
-//we need to replace PUBLIC_KEY, SERVICE_ID, and TEMPLATE_ID with actual values from EmailJS dashboard for the contact form to work.
